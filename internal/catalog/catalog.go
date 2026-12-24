@@ -17,6 +17,12 @@ type Entry struct {
 	Version     string `yaml:"version" json:"version"`
 	Type        string `yaml:"type" json:"type"`
 	Description string `yaml:"description" json:"description"`
+	Kind        string `yaml:"kind" json:"kind,omitempty"`
+	Language    string `yaml:"language" json:"language,omitempty"`
+	// Dev is the one command that starts a new project. Docker says whether it needs Docker, and is nil when unknown.
+	Dev     string `yaml:"dev" json:"dev,omitempty"`
+	Docker  *bool  `yaml:"docker" json:"docker,omitempty"`
+	Preview string `yaml:"preview" json:"preview,omitempty"`
 }
 
 // Catalog is the parsed catalog.yaml.
