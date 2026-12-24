@@ -107,6 +107,11 @@ func newFixture(t *testing.T, files map[string]string) *fixture {
     version: v1.0.0
     type: starter
     description: A demo starter for tests
+    kind: demo
+    language: typescript
+    dev: pnpm dev
+    docker: false
+    preview: https://example.com/demo.png
   - name: agent-harness
     repo: https://github.com/opikdev/agent-harness
     version: v0.1.0
@@ -434,10 +439,19 @@ func TestList(t *testing.T) {
 	code, stdout, _ = pik(t, "list", "--json")
 	var result struct {
 		OK       bool
-		Starters []struct{ Name, Type string }
+		Starters []map[string]any
 	}
 	if err := json.Unmarshal([]byte(stdout), &result); err != nil || code != 0 || len(result.Starters) != 3 {
 		t.Fatalf("exit %d, %v, %s", code, err, stdout)
+	}
+	want := map[string]any{"kind": "demo", "language": "typescript", "dev": "pnpm dev", "docker": false, "preview": "https://example.com/demo.png"}
+	for field, value := range want {
+		if got := result.Starters[0][field]; got != value {
+			t.Errorf("%s = %v, want %v", field, got, value)
+		}
+		if got, ok := result.Starters[1][field]; ok {
+			t.Errorf("an entry without %s should leave it out, got %v", field, got)
+		}
 	}
 }
 

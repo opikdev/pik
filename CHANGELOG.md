@@ -4,6 +4,10 @@ All notable changes to pik are recorded here. The format follows [Keep a Changel
 
 ## [Unreleased]
 
+### Added
+
+- `pik list --json` includes `kind`, `language`, `dev`, `docker`, and `preview` for starters whose catalog entry has them, so tools can offer a choice and run the new project.
+
 ## [0.4.0] - 2026-11-09
 
 ### Fixed
